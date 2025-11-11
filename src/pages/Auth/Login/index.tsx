@@ -1,13 +1,18 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '@contexts/AuthContext';
 import { Input } from '@atoms/Input';
 import { ThemeToggle } from '@atoms/ThemeToggle';
 import { ColorSchemeToggle } from '@atoms/ColorSchemeToggle';
 import { WaveBackground } from '@atoms/WaveBackground';
+import { getErrorMessage } from '../../../services/api';
 import './styles.css';
 
 export const LoginPage = () => {
+  const navigate = useNavigate();
+  const { login } = useAuth();
+
   const [formData, setFormData] = useState({
     username: '',
     password: '',
@@ -42,11 +47,15 @@ export const LoginPage = () => {
       setLoading(true);
       setGeneralError('');
 
-      setTimeout(() => {
-        console.log('Formulário válido:', formData);
+      try {
+        await login(formData.username, formData.password);
         setLoading(false);
-        // Integração com backend 
-      }, 1500);
+        navigate('/dashboard');
+      } catch (error) {
+        const errorMessage = getErrorMessage(error);
+        setGeneralError(errorMessage);
+        setLoading(false);
+      }
     }
   };
 
