@@ -7,8 +7,10 @@ import { tokenManager } from '../utils/tokenManager';
 import type { ApiError } from '../types/api.types';
 
 // Base URL do backend
-// Usa caminho relativo para funcionar com o proxy do Vite
-const BASE_URL = '/api';
+// Usa variável de ambiente se disponível, caso contrário usa caminho relativo
+// Em produção (Netlify): VITE_API_URL deve ser configurado nas variáveis de ambiente
+// Em desenvolvimento: usa /api (funciona com proxy do Vite) ou VITE_API_URL do .env
+const BASE_URL = import.meta.env.VITE_API_URL || '/api';
 
 // Criar instância do Axios
 const api = axios.create({
