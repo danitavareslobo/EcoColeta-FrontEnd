@@ -16,15 +16,18 @@ O **EcoColeta** é uma plataforma que facilita o processo de coleta seletiva, pe
 - **Lucide React** - Biblioteca de ícones moderna
 - **CSS Modules** - Estilização com CSS modular
 
-## 📦 Pré-requisitos
+## 🚀 Configuração e Execução
 
-Antes de começar, certifique-se de ter instalado:
+### Desenvolvimento Local
 
+Para rodar o projeto localmente, você precisa ter o backend rodando primeiro.
+
+#### Pré-requisitos
 - **Node.js** (versão 18 ou superior)
 - **npm** ou **yarn**
-- **Backend EcoColeta** rodando na porta 8080
+- **Backend EcoColeta** rodando em `http://localhost:8080`
 
-## 🔧 Instalação
+#### Instalação
 
 1. Clone o repositório:
 ```bash
@@ -37,27 +40,38 @@ cd ecocoleta-frontend
 npm install
 ```
 
-## ▶️ Como Executar
+3. Configure a URL da API:
+   - O projeto está configurado para usar `http://localhost:8080` em desenvolvimento
+   - A configuração está em `src/services/api.ts`
 
-### Modo Desenvolvimento
-
+4. Inicie o servidor de desenvolvimento:
 ```bash
 npm run dev
 ```
 
 O aplicativo estará disponível em `http://localhost:5173`
 
-### Build para Produção
+### Produção
 
-```bash
-npm run build
+O projeto está hospedado e configurado para usar a API em produção:
+
+- **API Backend:** https://ecocoleta-api.onrender.com
+- **Frontend:** (aguardando deploy)
+
+#### Como trocar entre ambientes
+
+A aplicação detecta automaticamente o ambiente através das variáveis de ambiente do Vite. Para usar a API de produção localmente, crie um arquivo `.env.production.local`:
+
+```env
+VITE_API_URL=https://ecocoleta-api.onrender.com
 ```
 
-### Preview do Build
+## 🌐 URLs do Projeto
 
-```bash
-npm run preview
-```
+| Ambiente | Frontend | Backend |
+|----------|----------|---------|
+| **Local** | http://localhost:5173 | http://localhost:8080 |
+| **Produção** | (aguardando deploy) | https://ecocoleta-api.onrender.com |
 
 ## 📁 Estrutura do Projeto
 
@@ -120,9 +134,10 @@ O sistema utiliza **JWT (JSON Web Tokens)** para autenticação:
 
 ## 🌐 API
 
-O frontend se comunica com o backend através da API REST:
+O frontend se comunica com o backend através da API REST.
 
-**Base URL:** `http://localhost:8080/api`
+**Base URL (Desenvolvimento):** `http://localhost:8080/api`
+**Base URL (Produção):** `https://ecocoleta-api.onrender.com/api`
 
 Principais endpoints:
 - `POST /login` - Autenticação
@@ -151,6 +166,36 @@ npm run preview    # Preview do build
 npm run lint       # Executa linter ESLint
 ```
 
+## 📦 Deploy
+
+### Backend (Render)
+
+O backend foi implantado no **Render** utilizando:
+- **Plataforma:** Render Web Service
+- **Build:** Docker com multi-stage build
+- **Banco de dados:** PostgreSQL (Render Free Plan)
+- **URL:** https://ecocoleta-api.onrender.com
+- **Health Check:** https://ecocoleta-api.onrender.com/health
+
+**Configuração:**
+- Java 21 (JRE Alpine)
+- Spring Boot 3.5.7
+- Variáveis de ambiente configuradas no painel do Render
+- Deploy automático via GitHub
+
+### Frontend (Netlify)
+
+O frontend será implantado no **Netlify**:
+- **Plataforma:** Netlify
+- **Build Command:** `npm run build`
+- **Publish Directory:** `dist`
+- **Framework Detection:** Vite
+- **Deploy:** Automático via GitHub
+
+**Variáveis de Ambiente (Netlify):**
+```env
+VITE_API_URL=https://ecocoleta-api.onrender.com
+```
 
 
 ## 👥 Autores
