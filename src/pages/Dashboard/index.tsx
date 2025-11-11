@@ -65,7 +65,6 @@ const DashboardPage: React.FC = () => {
   const totalSolicitacoes = solicitacoes.length;
   const aguardandoCount = solicitacoes.filter(s => s.status === "AGUARDANDO").length;
   const coletadasCount = solicitacoes.filter(s => s.status === "COLETADA" || s.status === "FINALIZADA").length;
-  const canceladasCount = solicitacoes.filter(s => s.status === "CANCELADA").length;
 
   if (loading) {
     return (

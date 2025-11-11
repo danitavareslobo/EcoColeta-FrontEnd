@@ -1,22 +1,28 @@
-export const enum MaterialType {
-  PLASTICO = 'PLASTICO',
-  VIDRO = 'VIDRO',
-  PAPEL = 'PAPEL',
-  METAL = 'METAL'
-}
+export const MaterialType = {
+  PLASTICO: 'PLASTICO',
+  VIDRO: 'VIDRO',
+  PAPEL: 'PAPEL',
+  METAL: 'METAL'
+} as const;
 
-export const enum MaterialState {
-  RUIM = 'RUIM',
-  BOM = 'BOM',
-  OTIMO = 'OTIMO'
-}
+export type MaterialType = typeof MaterialType[keyof typeof MaterialType];
 
-export const enum SolicitationStatus {
-  AGUARDANDO = 'AGUARDANDO',
-  COLETADA = 'COLETADA',
-  FINALIZADA = 'FINALIZADA',
-  CANCELADA = 'CANCELADA'
-}
+export const MaterialState = {
+  RUIM: 'RUIM',
+  BOM: 'BOM',
+  OTIMO: 'OTIMO'
+} as const;
+
+export type MaterialState = typeof MaterialState[keyof typeof MaterialState];
+
+export const SolicitationStatus = {
+  AGUARDANDO: 'AGUARDANDO',
+  COLETADA: 'COLETADA',
+  FINALIZADA: 'FINALIZADA',
+  CANCELADA: 'CANCELADA'
+} as const;
+
+export type SolicitationStatus = typeof SolicitationStatus[keyof typeof SolicitationStatus];
 
 export interface ItemColeta {
   id: number;

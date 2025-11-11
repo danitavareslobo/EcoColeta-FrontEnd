@@ -22,7 +22,7 @@ export const CollectorSolicitationsPage = () => {
   const [solicitations, setSolicitations] = useState<SolicitacaoColeta[]>([]);
   const [filteredSolicitations, setFilteredSolicitations] = useState<SolicitacaoColeta[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string>('');
+  const [_error, setError] = useState<string>('');
   const [filters, setFilters] = useState({
     date: '',
     status: ''

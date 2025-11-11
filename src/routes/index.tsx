@@ -4,7 +4,6 @@ import { RegisterPage } from "@/pages/Auth/Register";
 import DashboardPage from "@/pages/Dashboard";
 import { ResidentialHomePage } from "@/pages/Residential/Home";
 import { CreateSolicitationPage } from "@/pages/Residential/CreateSolicitation";
-import { MySolicitationsPage } from "@/pages/Residential/MySolicitations";
 import { ProfilePage } from "@/pages/Residential/Profile";
 import { CollectorSolicitationsPage } from "@/pages/Collector/Solicitations";
 import { PrivateRoute } from "./PrivateRoute";
@@ -12,7 +11,6 @@ import { useAuth } from "@/contexts/AuthContext";
 
 export const AppRoutes = () => {
   const { user } = useAuth();
-  const perfil = user?.perfil?.toLowerCase() || null;
 
   return (
       <Routes>

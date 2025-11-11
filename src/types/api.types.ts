@@ -7,30 +7,38 @@
 // ENUMS (devem corresponder ao backend)
 // ============================================
 
-export enum ApiUserProfile {
-  RESIDENCIAL = 'RESIDENCIAL',
-  COLETOR = 'COLETOR'
-}
+export const ApiUserProfile = {
+  RESIDENCIAL: 'RESIDENCIAL',
+  COLETOR: 'COLETOR'
+} as const;
 
-export enum ApiSolicitationStatus {
-  AGUARDANDO = 'AGUARDANDO',
-  COLETADA = 'COLETADA',
-  FINALIZADA = 'FINALIZADA',
-  CANCELADA = 'CANCELADA'
-}
+export type ApiUserProfile = typeof ApiUserProfile[keyof typeof ApiUserProfile];
 
-export enum ApiMaterialType {
-  PLASTICO = 'PLASTICO',
-  VIDRO = 'VIDRO',
-  PAPEL = 'PAPEL',
-  METAL = 'METAL'
-}
+export const ApiSolicitationStatus = {
+  AGUARDANDO: 'AGUARDANDO',
+  COLETADA: 'COLETADA',
+  FINALIZADA: 'FINALIZADA',
+  CANCELADA: 'CANCELADA'
+} as const;
 
-export enum ApiMaterialQuality {
-  RUIM = 'RUIM',
-  BOM = 'BOM',
-  OTIMO = 'OTIMO'
-}
+export type ApiSolicitationStatus = typeof ApiSolicitationStatus[keyof typeof ApiSolicitationStatus];
+
+export const ApiMaterialType = {
+  PLASTICO: 'PLASTICO',
+  VIDRO: 'VIDRO',
+  PAPEL: 'PAPEL',
+  METAL: 'METAL'
+} as const;
+
+export type ApiMaterialType = typeof ApiMaterialType[keyof typeof ApiMaterialType];
+
+export const ApiMaterialQuality = {
+  RUIM: 'RUIM',
+  BOM: 'BOM',
+  OTIMO: 'OTIMO'
+} as const;
+
+export type ApiMaterialQuality = typeof ApiMaterialQuality[keyof typeof ApiMaterialQuality];
 
 // ============================================
 // LOGIN

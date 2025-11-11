@@ -4,7 +4,6 @@
 
 import axios from 'axios';
 import { tokenManager } from '../utils/tokenManager';
-import type { ApiError } from '../types/api.types';
 
 // Base URL do backend
 // Usa variável de ambiente se disponível, caso contrário usa caminho relativo
